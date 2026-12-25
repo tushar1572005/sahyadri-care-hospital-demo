@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Clock, ShieldCheck, MessageCircle, Globe2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PublicShell } from "@/components/PublicShell";
 import { Reveal } from "@/components/Reveal";
 import { useHospital } from "@/components/HospitalProvider";
@@ -22,26 +22,26 @@ export default function DoctorsPage() {
 
   return (
     <PublicShell>
-      {/* Header Band */}
-      <section className="bg-[#062C2B] text-white py-12">
-        <div className="mx-auto max-w-7xl px-4">
-          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-teal-300 mb-2">
-            Verified Credentials
+      <section className="bg-[#052049] text-white py-14 border-b border-[#D4D8DD]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7DD3FC] mb-2">
+            Medical Faculty Directory
           </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold">{ui.doctors.title}</h1>
-          <p className="text-sm text-teal-100/90 mt-2 max-w-2xl">{ui.doctors.subtitle}</p>
+          <h1 className="font-display text-4xl sm:text-5xl font-normal">{ui.doctors.title}</h1>
+          <p className="text-sm text-white/80 mt-2 max-w-2xl">{ui.doctors.subtitle}</p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-10">
-        <div className="mb-8 flex flex-wrap gap-2">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12">
+        {/* Clean underline tabs */}
+        <div className="flex flex-wrap gap-6 border-b border-[#D4D8DD] mb-10">
           <button
             type="button"
             onClick={() => setSelectedDept("all")}
-            className={`rounded-full px-4 py-2 text-xs font-bold cursor-pointer transition-all ${
+            className={`pb-3 text-sm font-medium border-b-2 -mb-px cursor-pointer transition-colors ${
               selectedDept === "all"
-                ? "bg-[#062C2B] text-white shadow-sm"
-                : "bg-white border border-slate-200 text-slate-700 hover:border-teal-500"
+                ? "border-[#052049] text-[#052049] font-semibold"
+                : "border-transparent text-[#526071] hover:text-[#052049]"
             }`}
           >
             {ui.doctors.allDepts}
@@ -53,10 +53,10 @@ export default function DoctorsPage() {
                 key={dept.id}
                 type="button"
                 onClick={() => setSelectedDept(dept.slug)}
-                className={`rounded-full px-4 py-2 text-xs font-bold cursor-pointer transition-all ${
+                className={`pb-3 text-sm font-medium border-b-2 -mb-px cursor-pointer transition-colors ${
                   selectedDept === dept.slug
-                    ? "bg-[#062C2B] text-white shadow-sm"
-                    : "bg-white border border-slate-200 text-slate-700 hover:border-teal-500"
+                    ? "border-[#052049] text-[#052049] font-semibold"
+                    : "border-transparent text-[#526071] hover:text-[#052049]"
                 }`}
               >
                 {pickLang(dept as unknown as Record<string, unknown>, "name", lang)}
@@ -64,69 +64,68 @@ export default function DoctorsPage() {
             ))}
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
           {activeDoctors.map((doc, idx) => {
             const dept = departments.find((d) => d.id === doc.department_id);
             return (
-              <Reveal key={doc.id} delay={(idx % 3) * 80}>
-                <div className="group h-full overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
-                  <div>
-                    <div className="relative aspect-[4/4] overflow-hidden bg-slate-200">
-                      {doc.photo_url ? (
-                        <img
-                          src={doc.photo_url}
-                          alt={doc.name}
-                          className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                        />
-                      ) : (
-                        <div className={`h-full w-full flex items-center justify-center bg-gradient-to-br ${doc.accent_color} text-white text-4xl font-extrabold`}>
-                          {doc.initials}
-                        </div>
-                      )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#052A29]/85 via-transparent to-transparent" />
-                      <span className="absolute top-4 left-4 rounded-full bg-[#052A29]/75 backdrop-blur-md border border-white/20 px-3 py-1 text-[11px] font-bold text-teal-200">
-                        {doc.experience_years} {ui.doctors.exp}
-                      </span>
-                      <span className="absolute top-4 right-4 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold text-[#062C2B]">
-                        {dept ? pickLang(dept as unknown as Record<string, unknown>, "name", lang) : "Specialist"}
-                      </span>
-                      <div className="absolute bottom-4 left-4 right-4 text-white">
-                        <h2 className="text-xl font-extrabold leading-tight">{doc.name}</h2>
-                        <p className="text-xs font-medium text-teal-200 mt-0.5">
-                          {pickLang(doc as unknown as Record<string, unknown>, "designation", lang)}
-                        </p>
+              <Reveal key={doc.id} delay={(idx % 3) * 50}>
+                <article className="group h-full flex flex-col">
+                  <div className="overflow-hidden aspect-[4/4] bg-[#F4F5F7] mb-4">
+                    {doc.photo_url ? (
+                      <img
+                        src={doc.photo_url}
+                        alt={doc.name}
+                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                      />
+                    ) : (
+                      <div className="h-full w-full flex items-center justify-center bg-[#052049] text-white font-display text-4xl">
+                        {doc.initials}
                       </div>
+                    )}
+                  </div>
+                  <div className="border-t border-[#D4D8DD] pt-4 flex-1 flex flex-col justify-between">
+                    <div>
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#058488]">
+                        {dept ? pickLang(dept as unknown as Record<string, unknown>, "name", lang) : "Specialist"} · {doc.experience_years} {ui.doctors.exp}
+                      </p>
+                      <h2 className="font-display text-2xl font-medium text-[#052049] mt-1">
+                        {doc.name}
+                      </h2>
+                      <p className="text-sm font-medium text-[#374151] mt-0.5">
+                        {pickLang(doc as unknown as Record<string, unknown>, "designation", lang)}
+                      </p>
+                      <dl className="mt-3 space-y-1.5 text-xs text-[#4A5568]">
+                        <div>
+                          <dt className="sr-only">Qualification</dt>
+                          <dd className="font-semibold text-[#1A1F2B]">{doc.qualification}</dd>
+                        </div>
+                        <div>
+                          <dt className="inline text-[#64748B]">{ui.doctors.regNo}: </dt>
+                          <dd className="inline font-mono text-[#1A1F2B]">{doc.registration_no}</dd>
+                        </div>
+                        <div>
+                          <dt className="inline text-[#64748B]">{ui.doctors.timings}: </dt>
+                          <dd className="inline">{pickLang(doc as unknown as Record<string, unknown>, "timings", lang)}</dd>
+                        </div>
+                        <div>
+                          <dt className="inline text-[#64748B]">{ui.doctors.languages}: </dt>
+                          <dd className="inline">{doc.languages.join(", ")}</dd>
+                        </div>
+                      </dl>
                     </div>
-
-                    <div className="p-5 space-y-2 text-xs">
-                      <p className="font-bold text-slate-900">{doc.qualification}</p>
-                      <p className="flex items-center gap-1.5 text-slate-600">
-                        <ShieldCheck className="h-3.5 w-3.5 text-teal-600 shrink-0" />
-                        {ui.doctors.regNo}: <span className="font-mono font-semibold text-slate-800">{doc.registration_no}</span>
-                      </p>
-                      <p className="flex items-start gap-1.5 text-slate-600">
-                        <Clock className="h-3.5 w-3.5 text-teal-600 shrink-0 mt-0.5" />
-                        {pickLang(doc as unknown as Record<string, unknown>, "timings", lang)}
-                      </p>
-                      <p className="flex items-center gap-1.5 text-slate-600">
-                        <Globe2 className="h-3.5 w-3.5 text-teal-600 shrink-0" />
-                        {doc.languages.join(" • ")}
-                      </p>
+                    <div className="mt-5 pt-3 border-t border-[#ECEFF2]">
+                      <a
+                        href={buildWhatsAppLink(settings.whatsapp_number, settings.name_en, doc.name)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-[#052049] hover:text-[#006BE9] transition-colors"
+                      >
+                        {ui.doctors.enquire}
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </a>
                     </div>
                   </div>
-
-                  <div className="px-5 pb-5">
-                    <a
-                      href={buildWhatsAppLink(settings.whatsapp_number, settings.name_en, doc.name)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-50 border border-teal-200 px-4 py-2.5 text-xs font-bold text-[#062C2B] hover:bg-[#0B5D56] hover:text-white transition-all"
-                    >
-                      <MessageCircle className="h-4 w-4" />
-                      {ui.doctors.enquire}
-                    </a>
-                  </div>
-                </div>
+                </article>
               </Reveal>
             );
           })}

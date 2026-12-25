@@ -16,15 +16,10 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={ui.cta.whatsappEnquiry}
-      className="no-print fixed bottom-5 right-5 z-40 group inline-flex items-center gap-2.5 rounded-full bg-[#0B5D56] text-white pl-3.5 pr-4 py-3 shadow-xl shadow-teal-950/25 border border-teal-400/30 hover:bg-emerald-600 hover:scale-105 transition-all duration-300"
+      className="no-print fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 bg-[#052049] border border-white/20 text-white px-4 py-2.5 text-xs font-semibold uppercase tracking-wide hover:bg-[#058488] transition-colors shadow-md"
     >
-      <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-emerald-400 text-slate-950">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-50" />
-        <MessageCircle className="relative h-4 w-4" />
-      </span>
-      <span className="hidden sm:inline text-xs font-bold tracking-wide">
-        {ui.cta.whatsappEnquiry}
-      </span>
+      <MessageCircle className="h-4 w-4" />
+      <span className="hidden sm:inline">{ui.cta.whatsappEnquiry}</span>
     </a>
   );
 }
