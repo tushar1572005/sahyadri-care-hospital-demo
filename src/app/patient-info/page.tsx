@@ -13,17 +13,21 @@ export default function PatientInfoPage() {
 
   return (
     <PublicShell>
-      <div className="mx-auto max-w-6xl px-4 py-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <section className="bg-[#062C2B] text-white py-12">
+        <div className="mx-auto max-w-6xl px-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <span className="inline-block rounded-full bg-teal-50 border border-teal-200 px-3 py-1 text-xs font-semibold text-teal-800 mb-2">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-teal-300 mb-2">
               Clause 13 Charter • Trilingual Display
-            </span>
-            <h1 className="text-3xl font-extrabold text-slate-900">{ui.patientInfo.title}</h1>
-            <p className="text-sm text-slate-600 mt-1 max-w-2xl">{ui.patientInfo.subtitle}</p>
+            </p>
+            <h1 className="text-3xl sm:text-4xl font-extrabold">{ui.patientInfo.title}</h1>
+            <p className="text-sm text-teal-100/90 mt-2 max-w-2xl">{ui.patientInfo.subtitle}</p>
           </div>
-          <LanguageSwitcher />
+          <div className="rounded-full bg-white p-1 shadow-lg w-fit">
+            <LanguageSwitcher compact />
+          </div>
         </div>
+      </section>
+      <div className="mx-auto max-w-6xl px-4 py-10">
 
         {/* 11-Point Patients' Rights Grid */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mb-10">

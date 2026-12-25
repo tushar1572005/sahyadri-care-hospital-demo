@@ -42,6 +42,7 @@ export interface Department {
   description_en: string;
   description_mr: string;
   description_hi: string;
+  image_url?: string;
   display_order: number;
   is_active: boolean;
 }
@@ -79,6 +80,7 @@ export interface Doctor {
   experience_years: number;
   languages: string[];
   initials: string;
+  photo_url?: string;
   accent_color: string;
   is_active: boolean;
   display_order: number;

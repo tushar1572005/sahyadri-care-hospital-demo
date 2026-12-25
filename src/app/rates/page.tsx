@@ -27,8 +27,9 @@ function RatesContent() {
   const ui = getUI(lang);
   const searchParams = useSearchParams();
   const initialDeptSlug = searchParams.get("dept") || "all";
+  const initialQuery = searchParams.get("q") || "";
 
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery);
   const [selectedDept, setSelectedDept] = useState<string>(initialDeptSlug);
 
   const publishedRates = useMemo(
@@ -83,24 +84,26 @@ function RatesContent() {
       </div>
 
       {/* Screen Header */}
-      <div className="no-print flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+      <div className="no-print mb-6 rounded-3xl bg-[#062C2B] text-white p-6 sm:p-8 shadow-lg flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <span className="inline-block rounded-full bg-teal-50 border border-teal-200 px-3 py-1 text-xs font-semibold text-teal-800 mb-2">
+          <span className="inline-block rounded-full bg-teal-400/20 border border-teal-300/30 px-3 py-1 text-xs font-semibold text-teal-200 mb-2.5">
             Clause 11 Transparency Layout • Single Approved Price
           </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-white">
             {ui.rates.title}
           </h1>
-          <p className="text-sm text-slate-600 mt-1 max-w-2xl">
+          <p className="text-sm text-teal-100/90 mt-1.5 max-w-2xl">
             {ui.rates.subtitle}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
-          <LanguageSwitcher />
+          <div className="rounded-full bg-white p-1">
+            <LanguageSwitcher compact />
+          </div>
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full bg-teal-300 px-5 py-2.5 text-xs font-extrabold text-[#052A29] hover:bg-white transition-colors cursor-pointer"
           >
             <Printer className="h-4 w-4" />
             {ui.cta.printBoard}

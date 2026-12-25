@@ -23,7 +23,7 @@ import {
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/client";
 
-const STORAGE_KEY = "sahyadri_hospital_demo_v1";
+const STORAGE_KEY = "sahyadri_hospital_demo_v2";
 const LANG_KEY = "sahyadri_hospital_lang_v1";
 const SESSION_KEY = "sahyadri_hospital_session_v1";
 

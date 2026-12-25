@@ -37,11 +37,16 @@ export default function ContactPage() {
 
   return (
     <PublicShell>
-      <div className="mx-auto max-w-7xl px-4 py-10">
-        <div className="mb-8">
-          <h1 className="text-3xl font-extrabold text-slate-900">{ui.contact.title}</h1>
-          <p className="text-sm text-slate-600 mt-1">{ui.contact.subtitle}</p>
+      <section className="bg-[#062C2B] text-white py-12">
+        <div className="mx-auto max-w-7xl px-4">
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-teal-300 mb-2">
+            We Are Here To Help
+          </p>
+          <h1 className="text-3xl sm:text-4xl font-extrabold">{ui.contact.title}</h1>
+          <p className="text-sm text-teal-100/90 mt-2">{ui.contact.subtitle}</p>
         </div>
+      </section>
+      <div className="mx-auto max-w-7xl px-4 py-10">
 
         <div className="grid gap-8 lg:grid-cols-2">
           {/* Contact Info */}
